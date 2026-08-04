@@ -1,0 +1,88 @@
+{
+  "event_id": "a14d2e63c8b74f31a90e6d2c7b8f4501",
+  "project": "launchcontrol-desktop",
+  "environment": "production",
+  "level": "error",
+  "message": "LaunchAgent refresh failed after wake",
+  "logger": "launchcontrol.main",
+  "platform": "javascript",
+  "timestamp": "2026-08-04T09:14:21.185Z",
+  "release": "launchcontrol@1.0.5",
+  "transaction": "launchd:list",
+  "tags": [
+    ["environment", "production"],
+    ["service", "launchcontrol"],
+    ["os.name", "macOS"],
+    ["os.version", "15.6"],
+    ["arch", "arm64"],
+    ["wake_age_seconds", "12"]
+  ],
+  "contexts": {
+    "runtime": {"name": "Electron", "version": "41.3.0"},
+    "os": {"name": "macOS", "version": "15.6", "build": "24G84"},
+    "device": {"model": "MacBookPro18,3", "arch": "arm64"},
+    "trace": {"trace_id": "trace-lc-wake-4f92", "span_id": "span-lc-refresh-001"}
+  },
+  "exception": {
+    "values": [
+      {
+        "type": "Error",
+        "value": "Command failed: /bin/launchctl print-disabled gui/501\nCould not find service \"gui/501\": Input/output error",
+        "mechanism": {"type": "generic", "handled": true},
+        "stacktrace": {
+          "frames": [
+            {
+              "filename": "src/main/launchd.ts",
+              "function": "runLaunchctl",
+              "lineno": 516,
+              "context_line": "return run('/bin/launchctl', args)"
+            },
+            {
+              "filename": "src/main/launchd.ts",
+              "function": "collectRuntimeSnapshotBundle",
+              "lineno": 751,
+              "context_line": "runLaunchctl(['print-disabled', userDomain])"
+            },
+            {
+              "filename": "src/main/launchd.ts",
+              "function": "listServices",
+              "lineno": 1229,
+              "context_line": "collectRuntimeSnapshotBundle()"
+            },
+            {
+              "filename": "src/main/index.ts",
+              "function": "refreshServices",
+              "lineno": 174,
+              "context_line": "cachedServices = await listServices(normalized.aliases, normalized.folders, automations)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "IPC",
+    "url": "app://launchcontrol/launchd:list",
+    "headers": {"x-request-id": "req-lc-refresh-7c21"},
+    "data": {"source": "renderer", "after_wake": true}
+  },
+  "breadcrumbs": {
+    "values": [
+      {
+        "timestamp": "2026-08-04T09:14:09.000Z",
+        "category": "app.lifecycle",
+        "message": "system wake notification received"
+      },
+      {
+        "timestamp": "2026-08-04T09:14:21.000Z",
+        "category": "ipc",
+        "message": "renderer invoked launchd:list"
+      },
+      {
+        "timestamp": "2026-08-04T09:14:21.185Z",
+        "category": "launchctl",
+        "message": "launchctl list succeeded; print-disabled failed with exit code 125"
+      }
+    ]
+  }
+}
