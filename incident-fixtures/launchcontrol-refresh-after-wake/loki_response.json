@@ -1,0 +1,50 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "app": "launchcontrol",
+          "component": "main",
+          "env": "production",
+          "level": "error",
+          "os": "macOS",
+          "os_version": "15.6",
+          "release": "1.0.5",
+          "host": "macbook-pro-m3-01"
+        },
+        "values": [
+          [
+            "1785834861000000000",
+            "{\"timestamp\":\"2026-08-04T09:14:21.000Z\",\"level\":\"info\",\"message\":\"refreshing LaunchAgent runtime snapshot\",\"operation\":\"launchd:list\",\"request_id\":\"req-lc-refresh-7c21\",\"trace_id\":\"trace-lc-wake-4f92\",\"wake_age_seconds\":12}"
+          ],
+          [
+            "1785834861120000000",
+            "{\"timestamp\":\"2026-08-04T09:14:21.120Z\",\"level\":\"warn\",\"message\":\"launchctl list completed but disabled-state query is unavailable\",\"command\":\"/bin/launchctl print-disabled gui/501\",\"request_id\":\"req-lc-refresh-7c21\",\"trace_id\":\"trace-lc-wake-4f92\",\"wake_age_seconds\":12}"
+          ],
+          [
+            "1785834861185000000",
+            "{\"timestamp\":\"2026-08-04T09:14:21.185Z\",\"level\":\"error\",\"message\":\"LaunchAgent refresh failed\",\"operation\":\"launchd:list\",\"request_id\":\"req-lc-refresh-7c21\",\"trace_id\":\"trace-lc-wake-4f92\",\"error\":\"Command failed: /bin/launchctl print-disabled gui/501\",\"stderr\":\"Could not find service \\\"gui/501\\\": Input/output error\",\"exit_code\":125}"
+          ],
+          [
+            "1785834863050000000",
+            "{\"timestamp\":\"2026-08-04T09:14:23.050Z\",\"level\":\"info\",\"message\":\"renderer requested service refresh again\",\"operation\":\"launchd:list\",\"request_id\":\"req-lc-refresh-7c22\",\"trace_id\":\"trace-lc-wake-4f93\"}"
+          ],
+          [
+            "1785834863128000000",
+            "{\"timestamp\":\"2026-08-04T09:14:23.128Z\",\"level\":\"error\",\"message\":\"LaunchAgent refresh failed\",\"operation\":\"launchd:list\",\"request_id\":\"req-lc-refresh-7c22\",\"trace_id\":\"trace-lc-wake-4f93\",\"error\":\"Command failed: /bin/launchctl print-disabled gui/501\",\"stderr\":\"Could not find service \\\"gui/501\\\": Input/output error\",\"exit_code\":125}"
+          ]
+        ]
+      }
+    ],
+    "stats": {
+      "summary": {
+        "bytesProcessedPerSecond": 2240,
+        "linesProcessedPerSecond": 5,
+        "totalBytesProcessed": "2240",
+        "totalLinesProcessed": "5"
+      }
+    }
+  }
+}

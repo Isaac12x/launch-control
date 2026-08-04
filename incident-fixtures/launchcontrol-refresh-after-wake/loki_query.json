@@ -1,0 +1,7 @@
+{
+  "query": "{app=\"launchcontrol\", component=\"main\", env=\"production\"} |= \"launchd:list\" |= \"print-disabled\"",
+  "start": "2026-08-04T09:12:00.000Z",
+  "end": "2026-08-04T09:17:00.000Z",
+  "limit": 100,
+  "direction": "backward"
+}
