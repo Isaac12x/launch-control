@@ -1,0 +1,22 @@
+{
+  "external_id": "SENTRY-LAUNCHCONTROL-137",
+  "source": "sentry",
+  "repository": "company/application",
+  "environment": "production",
+  "summary": "LaunchControl service list stops refreshing after macOS wake",
+  "description": "Sentry reports a handled Electron main-process error while refreshing LaunchAgents. launchctl list succeeds, but querying the GUI domain's disabled state fails with an Input/output error and leaves the renderer showing stale service state.",
+  "evidence": [
+    {
+      "kind": "sentry_issue",
+      "content": "Error: Command failed: /bin/launchctl print-disabled gui/501",
+      "url": "https://sentry.example.test/issues/2468135790",
+      "metadata": {
+        "issue_id": "2468135790",
+        "release": "launchcontrol@1.0.5",
+        "transaction": "launchd:list",
+        "trace_id": "trace-lc-wake-4f92"
+      }
+    }
+  ],
+  "received_at": "2026-08-04T09:16:03Z"
+}

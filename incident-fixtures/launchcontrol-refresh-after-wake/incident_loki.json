@@ -1,0 +1,21 @@
+{
+  "external_id": "LOKI-LAUNCHCONTROL-WAKE-20260804",
+  "source": "loki",
+  "repository": "company/application",
+  "environment": "production",
+  "summary": "LaunchControl cannot refresh LaunchAgents after macOS wake",
+  "description": "The Electron main process fails to build the service runtime snapshot after wake because launchctl print-disabled returns an Input/output error for the GUI domain. The renderer keeps requesting refreshes, but the service tree remains stale.",
+  "evidence": [
+    {
+      "kind": "loki_log",
+      "content": "operation=launchd:list request_id=req-lc-refresh-7c21 trace_id=trace-lc-wake-4f92 error=Command failed: /bin/launchctl print-disabled gui/501 exit_code=125",
+      "metadata": {
+        "app": "launchcontrol",
+        "component": "main",
+        "release": "1.0.5",
+        "query": "{app=\"launchcontrol\", component=\"main\", env=\"production\"} |= \"launchd:list\" |= \"print-disabled\""
+      }
+    }
+  ],
+  "received_at": "2026-08-04T09:14:24Z"
+}

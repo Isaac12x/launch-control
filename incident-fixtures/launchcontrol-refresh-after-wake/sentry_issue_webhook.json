@@ -1,0 +1,78 @@
+{
+  "action": "created",
+  "installation": {"uuid": "launchcontrol-fixture-installation-001"},
+  "data": {
+    "issue": {
+      "id": "2468135790",
+      "shortId": "LAUNCHCONTROL-137",
+      "title": "Error: Command failed: /bin/launchctl print-disabled gui/501",
+      "culprit": "src/main/launchd.ts in runLaunchctl",
+      "level": "error",
+      "status": "unresolved",
+      "platform": "javascript",
+      "project": {
+        "id": "20205",
+        "slug": "launchcontrol-desktop",
+        "name": "LaunchControl Desktop"
+      },
+      "environment": "production",
+      "firstSeen": "2026-08-04T09:14:21.185Z",
+      "lastSeen": "2026-08-04T09:16:02.442Z",
+      "count": "19",
+      "userCount": 7,
+      "permalink": "https://sentry.example.test/issues/2468135790",
+      "metadata": {
+        "type": "Error",
+        "value": "Command failed: /bin/launchctl print-disabled gui/501"
+      },
+      "tags": [
+        ["environment", "production"],
+        ["release", "launchcontrol@1.0.5"],
+        ["transaction", "launchd:list"],
+        ["os.name", "macOS"],
+        ["os.version", "15.6"]
+      ]
+    },
+    "event": {
+      "event_id": "a14d2e63c8b74f31a90e6d2c7b8f4501",
+      "timestamp": "2026-08-04T09:14:21.185Z",
+      "release": "launchcontrol@1.0.5",
+      "transaction": "launchd:list",
+      "request": {
+        "method": "IPC",
+        "url": "app://launchcontrol/launchd:list",
+        "headers": {"x-request-id": "req-lc-refresh-7c21"}
+      },
+      "contexts": {
+        "trace": {
+          "trace_id": "trace-lc-wake-4f92",
+          "span_id": "span-lc-refresh-001"
+        }
+      },
+      "exception": {
+        "values": [
+          {
+            "type": "Error",
+            "value": "Command failed: /bin/launchctl print-disabled gui/501",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "src/main/launchd.ts",
+                  "function": "runLaunchctl",
+                  "lineno": 516,
+                  "context_line": "return run('/bin/launchctl', args)"
+                },
+                {
+                  "filename": "src/main/index.ts",
+                  "function": "refreshServices",
+                  "lineno": 174,
+                  "context_line": "cachedServices = await listServices(normalized.aliases, normalized.folders, automations)"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
